@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>PlantPage 🌿</title>
+<style>
+  :root{
+    --paper:#e9dcc1;
+    --card:#fffdf8;
+    --brown:#4b3a2b;
+    --green:#2e7d32;
+    --muted:#6b6b6b;
+    --glow: rgba(72,160,72,0.30);
+  }
+  *{box-sizing:border-box}
+  html,body{
+    min-height:100%;
+    margin:0;
+    font-family:"Poppins", system-ui, -apple-system, Roboto, Arial,sans-serif;
+    background:linear-gradient(180deg,#e9f5ea,#f7fff4);
+    overflow-y:auto;
+    overflow-x:hidden;
+    color:var(--brown);
+  }
+  body::before{content:'';position:fixed;inset:0;background-image:url('https://www.transparenttextures.com/patterns/recycled-paper.png');opacity:0.55;pointer-events:none;mix-blend-mode:multiply;}
+  header{position:fixed;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:24px;align-items:center;background:rgba(255,255,255,0.86);padding:10px 18px;border-radius:999px;box-shadow:0 8px 30px rgba(0,0,0,0.08);z-index:60}
+  .logo{display:flex;align-items:center;gap:10px;cursor:pointer;padding:6px 8px;border-radius:8px}
+  .logo h1{margin:0;font-size:1.15rem;color:var(--green);letter-spacing:0.6px;font-weight:800;transition:transform .18s}
+  .logo:hover h1{transform:scale(1.03);text-shadow:0 0 12px rgba(125,185,125,0.22)}
+  nav{display:flex;gap:12px;align-items:center}
+  nav a{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--brown);font-weight:700;transition:all .22s ease}
+  nav a:hover{color:var(--green);box-shadow:0 10px 30px var(--glow);transform:translateY(-3px)}
+  .cart{margin-left:6px;position:relative;font-size:1.05rem}
+  .cart .count{position:absolute;top:-8px;right:-10px;background:var(--green);color:white;border-radius:999px;padding:4px 8px;font-size:0.75rem}
+  main{display:flex;align-items:center;justify-content:center;padding:120px 20px 40px 20px}
+  .panel{width:100%;max-width:1100px;background:linear-gradient(180deg,rgba(255,255,255,0.95),rgba(255,255,255,0.92));border-radius:16px;padding:28px;box-shadow:0 18px 60px rgba(0,0,0,0.08);display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center}
+  .left h2{margin:0;font-size:2.05rem;color:var(--green);text-shadow:0 0 10px rgba(125,185,125,0.08)}
+  .left p{color:var(--muted);margin-top:12px;font-size:1.02rem;line-height:1.5;text-align:justify}
+  .badge{display:inline-block;margin-top:16px;background:var(--green);color:#fff;padding:10px 16px;border-radius:999px;font-weight:800}
+  .right img{width:100%;border-radius:12px;object-fit:cover;box-shadow:0 10px 36px rgba(0,0,0,0.12)}
+  .sections{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+  .section{display:none;opacity:0;transition:opacity .8s ease;background:var(--card);padding:18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,0.04);max-height:65vh;overflow-y:auto}
+  .section.active{display:block;opacity:1}
+  .products{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+  .card{width:240px;background:#fff;border-radius:12px;padding:12px;box-shadow:0 6px 16px rgba(0,0,0,0.06);transition:transform .22s,box-shadow .22s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.12)}
+  .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+  .card h3{margin:10px 0 6px 0;color:var(--brown)}
+  .price{color:var(--green);font-weight:800;margin-bottom:8px}
+  .btn{background:var(--green);color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:800;box-shadow:0 8px 22px rgba(46,125,50,0.08)}
+  .btn:hover{box-shadow:0 14px 40px rgba(46,125,50,0.12)}
+  footer{margin-top:40px;padding:14px;text-align:center;color:var(--muted)}
+  @media(max-width:980px){
+    .panel{grid-template-columns:1fr; padding:20px}
+    .right{order:-1}
+    main{padding:100px 12px 40px 12px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" onclick="location.reload()"><h1>PlantPage 🌿</h1></div>
+  <nav>
+    <a href="#" data-target="home">HOME</a>
+    <a href="#" data-target="about">ABOUT</a>
+    <a href="#" data-target="special">WHAT MAKES US SPECIAL</a>
+    <a href="#" data-target="buy">BUY PRODUCTS</a>
+    <a href="#" data-target="thanks">THANK YOU</a>
+    <div class="cart">🛒 <span class="count" id="cartCount">0</span></div>
+  </nav>
+</header>
+
+<main>
+  <div class="panel">
+    <div class="left">
+      <h2>PlantPage — The Stationery That Grows</h2>
+      <p>Write Today, Grow Tomorrow. Eco-friendly notebooks, greeting cards, and bookmarks made from recycled paper mixed with real seeds. When your creativity ends, new life begins.</p>
+
+      <div class="sections">
+        <section id="home" class="section active">
+          <h3>Welcome</h3>
+          <p>Welcome to PlantPage! Here, every page tells a story of life. Our mission is to blend creativity with nature — turning your notes, ideas, and doodles into growing memories. Write freely, plant your pages, and watch them bloom!</p>
+        </section>
+
+        <section id="about" class="section">
+          <h3>About</h3>
+          <p>PlantPage began as a small dream to make writing more meaningful and sustainable. Every notebook, card, and bookmark is handcrafted with love and embedded with real seeds. Once used, these pages can be planted in soil to grow plants — giving your words a second life.</p>
+          <p>We aim to inspire everyone to take small, eco-friendly steps toward a greener future. With every PlantPage product, you help nature breathe a little easier.</p>
+        </section>
+
+        <section id="special" class="section">
+          <h3>What Makes Us Special</h3>
+          <p>🌱 100% biodegradable and compostable materials.<br>🌍 Handmade by eco-conscious artisans.<br>💚 Each purchase contributes to tree planting initiatives.<br>♻️ Plastic-free packaging and sustainable production.</p>
+          <p>At PlantPage, we believe creativity should leave a mark — not a footprint. Together, we can nurture a greener tomorrow.</p>
+        </section>
+
+        <section id="buy" class="section">
+          <h3>Buy Products</h3>
+          <p>Discover eco-friendly stationery made to inspire change. Add your favorites to the cart and be part of our mission to make the planet greener.</p>
+          <div class="products" id="productList"></div>
+          <div class="cart-box" aria-live="polite">
+            <strong>🛒 Your Cart</strong>
+            <ul id="cartList" style="list-style:none;padding:0;margin:8px 0;"></ul>
+            <p style="color:var(--muted);font-size:0.95rem;">Each purchase plants a seed for the planet 🌍</p>
+            <p style="font-weight:800;margin-top:6px;">Total: ₹<span id="total">0</span></p>
+          </div>
+        </section>
+
+        <section id="thanks" class="section">
+          <h3>Thank You</h3>
+          <p>Thank you for visiting and supporting PlantPage! Your belief in sustainable choices helps us grow greener together. Every notebook and card you buy contributes to our mission of nurturing nature and spreading awareness.</p>
+          <p>Keep writing, planting, and inspiring. The planet thanks you 🌿</p>
+        </section>
+      </div>
+    </div>
+
+    <div class="right">
+      <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80" alt="open notebook with plants">
+    </div>
+  </div>
+</main>
+
+<footer>© 2025 PlantPage 🌿 | Designed for a Greener Tomorrow</footer>
+
+<script>
+const links=document.querySelectorAll('nav a[data-target]');
+const sections=document.querySelectorAll('.section');
+links.forEach(a=>a.addEventListener('click',e=>{
+  e.preventDefault();
+  const id=a.getAttribute('data-target');
+  showSection(id);
+}));
+function showSection(id){
+  sections.forEach(s=>s.classList.remove('active'));
+  const el=document.getElementById(id);
+  if(el) el.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const products=[
+  {id:'notebook',name:'Seed Notebook',price:50,img:'https://cdn.pixabay.com/photo/2016/11/29/09/08/notebook-1869623_1280.jpg'},
+  {id:'card',name:'Greeting Card',price:30,img:'https://cdn.pixabay.com/photo/2015/07/27/20/16/cards-863700_1280.jpg'},
+  {id:'bookmark',name:'Bookmark',price:15,img:'https://cdn.pixabay.com/photo/2016/11/29/03/53/bookmark-1869625_1280.jpg'}
+];
+const productList=document.getElementById('productList');
+products.forEach(p=>{
+  const div=document.createElement('div');div.className='card';
+  div.innerHTML=`<img src="${p.img}" alt="${p.name}"><h3>${p.name}</h3><div class='price'>₹${p.price}</div><div class='actions'><button class='btn' onclick='addToCart("${p.id}")'>Add to Cart</button><button class='btn' onclick='fakeBuy()'>Buy Now</button></div>`;
+  productList.appendChild(div);
+});
+let cart={};let total=0;
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  if(!p)return;
+  if(!cart[id])cart[id]={...p,qty:0,subtotal:0};
+  cart[id].qty++;
+  cart[id].subtotal=cart[id].qty*p.price;
+  total+=p.price;
+  renderCart();
+  updateCartCount();
+}
+function renderCart(){
+  const list=document.getElementById('cartList');
+  list.innerHTML='';
+  for(const k in cart){
+    const it=cart[k];
+    const li=document.createElement('li');
+    li.textContent=`${it.name} — ${it.qty} × ₹${it.price} = ₹${it.subtotal}`;
+    list.appendChild(li);
+  }
+  document.getElementById('total').textContent=total;
+}
+function fakeBuy(){alert('Buy Now is a demo — payments coming soon!');}
+function updateCartCount(){
+  const c=Object.values(cart).reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=c;
+}
+</script>
+</body>
+</html>
